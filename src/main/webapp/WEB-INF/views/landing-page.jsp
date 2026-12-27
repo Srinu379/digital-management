@@ -1,32 +1,32 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>College Medical Center - Welcome</title>
+    <title>Campus Medical Demo - Welcome</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<c:url value='/resources/css/landing-page.css' />">
 </head>
-<body>
+<body><div style="padding:10px;text-align:center;background:#fff4d6;color:#322900">Portfolio demo • Fictional records only • Read-only &nbsp; <a href="<c:url value='/e-homepage'/>">Dashboard</a> &nbsp; <a href="<c:url value='/'/>">Landing page</a></div>
     <div class="container">
         <nav>
-            <img src="<c:url value='/resources/images/klh-logo.jpg' />" alt="KLH Logo" class="klh-logo">
+            " alt="KLH Logo" class="klh-logo">
             <div class="logo">Medical Center</div>
             <div class="nav-links">
-                <a href="<c:url value='about-us' />">About Us</a>
-                <a href="<c:url value='contact-us' />">Contact</a>
+                
+                
             </div>
         </nav>
 
         <div class="main-content">
             <div class="text-content">
                 <h1>Welcome to<br><span class="highlight">Medical</span> Center</h1>
-                <p>Your trusted healthcare partner. Access quality medical services and professional care all in one place.</p>
+                <p>Portfolio demonstration with fictional records. No medical services are offered, no personal data is collected, and all data is read-only.</p>
                 <div class="auth-buttons">
-                    <a href="<c:url value='register' />" class="btn btn-primary">Register</a>
-                    <a href="<c:url value='login' />" class="btn btn-secondary">Staff Login</a>
+                    <a href="<c:url value='/e-homepage' />" class="btn btn-primary">Open demo</a>
+                    
                 </div>
             </div>
 

@@ -1,146 +1,26 @@
-# Digital Management System
+# Campus Medical Management | Portfolio demo
 
-A Java-based web application for digitizing institutional sick-room operations: patient registration, medical visit records, and medicine inventory management.
+Read-only demonstration of the original Java / Spring MVC / JSP / MySQL project. It preserves the dashboard, categorized issue records, search and inventory views, using only synthetic records. It does not provide healthcare services, authenticate users, permit edits, send email, reset passwords, or collect personal data. The original project's default branch is unchanged.
 
-## Problem statement
+## Set up
+1. On a private MySQL 8+ instance, execute `db/demo.sql` with an administrator.
+2. Create a dedicated `digital_demo_reader` user with a unique randomly generated password, and execute `GRANT SELECT ON digital_demo.* TO 'digital_demo_reader'@'%';`. Verify no INSERT, UPDATE, DELETE, or cross-schema grants. Store the password only in the hosting provider's secret variables.
+3. Configure the three environment variables:
+   - `SPRING_DATASOURCE_URL=jdbc:mysql://<private-host>:3306/digital_demo?connectTimeout=5000&socketTimeout=5000`
+   - `SPRING_DATASOURCE_USERNAME=digital_demo_reader`
+   - `SPRING_DATASOURCE_PASSWORD=<generated-password>`
+   Use verified TLS where supported by your provider and never expose the database publicly.
+4. Build `docker build -t digital-demo .`; run with `docker run --rm -p 8080:8080 --env-file .env digital-demo` (keep .env private), or deploy the Dockerfile from portfolio-demo to Railway. Configure the public domain's target port to 8080 and resource limit to no more than 512 MB. Use Railway's internal networking for MySQL. The Docker image builds a fresh WAR with Maven, uses Tomcat 10.1 and Java 17, and does not use stale compiled project artifacts.
 
-Manual registers make it difficult to locate patient histories, track medicine availability, and summarize visits across different groups. This project provides a centralized interface for recording visits and retrieving that information.
+## Smoke checks after deployment
+- GET /health responds 200.
+- GET / displays a prominent fictional/read-only demo disclaimer.
+- GET /e-homepage displays 6 total, 3 male and 3 female example issues.
+- GET /view-all-issues, /view-male-issues, /view-female-issues and /view-issues-page display sample records.
+- GET /view-student-issues, /view-faculty-issues, /view-non-teaching-staff-issues each return two example records.
+- GET /search-student?id=DEMO-S001 shows one match; unknown identifiers return no records.
+- GET /view-medical shows three inventory samples and /search-medicine?query=Demo%20Item%20A shows one.
+- POST /view-medical is rejected; GET /delete-medicine, /process-register, /send-otp, /process-forgot-password and all other write/login paths are unavailable.
+- From an administrative connection, verify the seeded data remain unchanged and the reader has SELECT only.
 
-## Implemented features
-
-### Patient and visit management
-- Dedicated workflows for students, faculty, and non-teaching staff.
-- Patient identification by roll number, faculty ID, or staff ID.
-- Existing-patient checks before inserting a new patient record.
-- Multiple visits associated with an existing patient, including the complaint, medicines issued, and visit timestamp.
-- Search and retrieve visit histories using patient identifiers.
-
-### Medicine inventory
-- Add, view, search, update quantity, and delete medicine records.
-- Display medicine names, descriptions, quantities, and expiry dates.
-- Check stock availability during visit registration and deduct quantities when medicines are issued.
-- Display low-stock indicators when quantity is below 20.
-
-### Dashboard and reporting
-- View total, male, and female visit counts.
-- Filter visit records by gender and browse records by patient category.
-- Retrieve patient and visit details using SQL joins and aggregate queries.
-
-### Account management
-- Email OTP-based registration and duplicate-email checks.
-- Custom login validation and HTTP session management with a 30-minute inactivity timeout.
-- Last-login timestamp tracking, profile information, password change, and a basic password-reset workflow.
-
-## Technology stack
-
-| Layer | Technologies |
-| --- | --- |
-| Backend | Java 17, Spring MVC 6.0.9, Spring IoC |
-| Database access | Spring JDBC, JdbcTemplate, BeanPropertyRowMapper |
-| Database | MySQL |
-| View | JSP, JSTL, HTML, CSS |
-| Email | JavaMailSender, Jakarta Mail |
-| Build | Maven (WAR packaging) |
-| Runtime configuration | Apache Tomcat 10.1 / Jakarta Servlet |
-
-Authentication is implemented using custom application logic, not Spring Security. A Dockerfile is included as deployment configuration, rather than a core application feature.
-
-## Architecture
-
-The application uses Spring MVC with controllers, DTOs, DAO interfaces and implementations, helper classes, and server-rendered JSP views.
-
-```mermaid
-flowchart LR
-    A[Browser / JSP forms] --> B[Spring MVC controllers]
-    B --> C[DTOs and validation helpers]
-    B --> D[DAO / JdbcTemplate]
-    D --> E[(MySQL)]
-    D --> B
-    B --> F[JSP views]
-```
-
-Controllers handle routing, form submission, and workflow coordination. DTOs carry data between requests, database results, and views. The DAO layer executes parameterized SQL queries and maps rows to Java objects. The helper package supports validation, OTP generation, email, and UUID generation.
-
-## Project structure
-
-```text
-src/main/java/college/medical/project/
-├── controllers/    # Patient, inventory, dashboard and account workflows
-├── DAO/            # UserDao and UserDaoImpl
-├── DTO/            # Form and database data objects
-└── servicelayer/   # Validation, OTP, email and ID helpers
-
-src/main/webapp/
-├── WEB-INF/
-│   ├── views/      # JSP pages
-│   ├── beans.xml   # Spring configuration
-│   └── web.xml     # DispatcherServlet configuration
-└── resources/      # CSS and image assets
-
-pom.xml
-Dockerfile
-```
-
-## Database design
-
-The following logical tables and columns are referenced by the application's queries. A standalone SQL schema or migration script is not currently included.
-
-| Table | Purpose / key fields |
-| --- | --- |
-| `users` | Staff account information, email, username, gender, contact details, age and last login |
-| `Students` | Roll number, student name, department and gender |
-| `faculty` | Faculty ID, name, department and gender |
-| `NonTeachingStaff` | Staff ID, name, department and gender |
-| `Issues` | Student visits linked by roll number |
-| `FacultyIssues` | Faculty visits linked by faculty ID |
-| `NonTeachingStaffIssues` | Staff visits linked by staff ID |
-| `Medicines` | Medicine name, quantity, description and expiry date |
-
-The DAO queries implement one-to-many patient-to-visit relationships. Each visit stores the complaint and medicines issued, while medicine inventory is maintained in a separate table.
-
-## Visit workflow
-
-1. The user signs in and selects a patient category.
-2. The user enters patient details and selects medicines.
-3. The controller checks the selected medicine stock and updates available quantities.
-4. The patient record is looked up; a new patient is inserted only when necessary.
-5. The visit is recorded against the patient's identifier.
-6. Visit histories and counts can be viewed from the dashboard.
-
-## Local development
-
-Prerequisites: JDK 17, Maven, MySQL and a Jakarta-compatible Tomcat 10.1 installation.
-
-```bash
-git clone https://github.com/Srinu379/digital-management.git
-cd digital-management
-mvn clean package
-```
-
-Create a MySQL database and provision the tables expected by the DAO queries and the table overview above. Configure the following environment variables for the database connection before starting Tomcat:
-
-```text
-SPRING_DATASOURCE_URL=jdbc:mysql://localhost:3306/your_database
-SPRING_DATASOURCE_USERNAME=your_username
-SPRING_DATASOURCE_PASSWORD=your_password
-```
-
-Deploy `target/Medical-KLH.war` to Tomcat. The generated context path is normally `/Medical-KLH` unless the WAR is deployed as ROOT. Email-based features also require mail configuration appropriate for a local development environment; never commit real credentials.
-
-The repository contains a historical Docker-based hosting configuration. A live deployment is not guaranteed by these instructions.
-
-## Project scope and future improvements
-
-This is an educational application, not a production-ready medical records system.
-
-- Strengthen authentication, authorization, secret management and input validation.
-- Make medicine stock changes and visit creation transactional.
-- Improve medicine-name lookup and error handling.
-- Add database migrations, pagination and automated tests.
-
-## Author
-
-**Vanam Srinivas** — B.Tech CSE, KLU
-
-- [GitHub](https://github.com/Srinu379)
-- [LinkedIn](https://linkedin.com/in/srinivas-vanam-79a72829b)
+Historical credentials on the original branch must be rotated by their owner; this demo branch's current tree contains no credentials or committed build artifacts. Do not deploy the original branch. This is not a production medical system.

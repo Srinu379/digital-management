@@ -1,19 +1,19 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KLH Medical - Homepage</title>
+    <title>Campus Medical - Homepage</title>
     <link rel="stylesheet" href="<c:url value='/resources/css/homepage.css' />">
-    <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+    
 </head>
-<body>
+<body><div style="padding:10px;text-align:center;background:#fff4d6;color:#322900">Portfolio demo • Fictional records only • Read-only &nbsp; <a href="<c:url value='/e-homepage'/>">Dashboard</a> &nbsp; <a href="<c:url value='/'/>">Landing page</a></div>
     <header>
         <nav>
             <div class="logo-container">
-                <img src="<c:url value='/resources/images/klh-logo.jpg' />" alt="KLH Logo" class="klh-logo">
+                " alt="KLH Logo" class="klh-logo">
                 <div class="logo">Medical</div>
             </div>
             <label for="check" class="checkbtn">
@@ -23,18 +23,18 @@
             <ul class="nav-menu">
                 <li><a href="#overview">Overview</a></li>
                 <li><a href="<c:url value='view-issues-page' />">Issues</a></li>
-                <li><a href="<c:url value='update-page' />">Update</a></li>
-                <li><a href="<c:url value='profile-page' />">Profile</a></li>
-                <li><a href="<c:url value='/' />" class="btn-logout">Logout</a></li>
+                
+                
+                <li><a href="<c:url value='/' />" class="btn-logout">Home</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
         <section id="hero">
-            <h1>Welcome, ${userName}</h1>
-            <p>Here's your overview for today</p>
-            <a href="<c:url value='get-forms' />" class="btn-cta">Register Now</a>
+            <h1>Welcome to the portfolio demo</h1>
+            <p>Read-only dashboard · fictional data only</p>
+            <a href="<c:url value='/view-issues-page' />" class="btn-cta">Explore records</a>
         </section>
 
         <section id="overview">

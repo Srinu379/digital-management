@@ -1,5 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,18 +8,18 @@
     <title>Klh View Page</title>
     <link rel="stylesheet" href="<c:url value='/resources/css/issue.css' />">
 </head>
-<body>
+<body><div style="padding:10px;text-align:center;background:#fff4d6;color:#322900">Portfolio demo • Fictional records only • Read-only &nbsp; <a href="<c:url value='/e-homepage'/>">Dashboard</a> &nbsp; <a href="<c:url value='/'/>">Landing page</a></div>
     <header>
         <nav>
             <div class="logo-container">
-                <img src="<c:url value='/resources/images/klh-logo.jpg' />" alt="KLH Logo" class="klh-logo">
+                " alt="KLH Logo" class="klh-logo">
                 <div class="logo">Medical</div>
             </div>
             <ul>
                 <li><a href="<c:url value='e-homepage' />">Home</a></li>
-                <li><a href="<c:url value='update-page' />">Update</a></li>
-                <li><a href="<c:url value='profile-page' />">Profile</a></li>
-                <li><a href="<c:url value='/' />" class="btn-logout">Logout</a></li>
+                
+                
+                <li><a href="<c:url value='/' />" class="btn-logout">Home</a></li>
             </ul>
         </nav>
     </header>
@@ -48,7 +48,7 @@
         <section class="cta">
             <h2>Need a service not listed here?</h2>
             <p>Contact us for custom solutions tailored to your specific needs.</p>
-            <a href="<c:url value='/contact-us' />" class="btn-contact">Contact Us</a>
+            
         </section>
     </main>
 </body>

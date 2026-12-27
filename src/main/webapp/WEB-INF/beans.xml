@@ -15,7 +15,7 @@
     <mvc:resources mapping="/resources/**" location="/resources/" />
 
     <!-- Component scanning -->
-    <context:component-scan base-package="college.medical.project.controllers,college.medical.project.DAO,college.medical.project.DTO,college.medical.project.servicelayer" />
+    <context:component-scan base-package="college.medical.project.controllers,college.medical.project.DAO" />
 
 
     <bean id="viewResolver"
@@ -25,15 +25,6 @@
         <property name="suffix" value=".jsp" />
     </bean>
     
-    <bean id="dataSource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
-        <property name="driverClassName" value="com.mysql.jdbc.Driver"/>
-        <property name="url" value="jdbc:mysql://localhost:3306/servicebooking?useSSL=false"/>
-        <property name="username" value="root"/>
-        <property name="password" value="Srinu379@"/>
-    </bean>
-
-    <bean id="jdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate">
-        <property name="dataSource" ref="dataSource"/>
-    </bean>
+    
 
 </beans>

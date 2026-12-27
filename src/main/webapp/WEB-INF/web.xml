@@ -3,7 +3,7 @@
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
          version="6.0">
 
-    <display-name>Every AI Application</display-name>
+    <display-name>Campus Medical Portfolio Demo</display-name>
 
     <!-- Spring MVC Dispatcher Servlet -->
     <servlet>

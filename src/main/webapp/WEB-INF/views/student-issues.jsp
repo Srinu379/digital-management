@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
     <link rel="stylesheet" href="<c:url value='/resources/css/issues.css' />">
 </head>
-<body>
+<body><div style="padding:10px;text-align:center;background:#fff4d6;color:#322900">Portfolio demo • Fictional records only • Read-only &nbsp; <a href="<c:url value='/e-homepage'/>">Dashboard</a> &nbsp; <a href="<c:url value='/'/>">Landing page</a></div>
     <div class="container">
         <h1><i class="fas fa-clipboard-list"></i> My Complaints Dashboard</h1>
 
@@ -41,12 +41,12 @@
                         <c:when test="${not empty students}">
                           	<c:forEach items="${students}" var="student">
 						    	<tr>
-							        <td data-label="Student Name">${student.studentName}</td>
-							        <td data-label="Roll No">${student.rollNo}</td>
-							        <td data-label="Department">${student.department}</td>
-							        <td data-label="Description">${student.description}</td>
-							        <td data-label="Medicine">${student.medicine}</td>
-							        <td data-label="Registered Time">${student.createdAt}</td>
+							        <td data-label="Student Name"><c:out value="${student.studentName}"/></td>
+							        <td data-label="Roll No"><c:out value="${student.rollNo}"/></td>
+							        <td data-label="Department"><c:out value="${student.department}"/></td>
+							        <td data-label="Description"><c:out value="${student.description}"/></td>
+							        <td data-label="Medicine"><c:out value="${student.medicine}"/></td>
+							        <td data-label="Registered Time"><c:out value="${student.createdAt}"/></td>
 						    	</tr>
 							</c:forEach>
                         </c:when>

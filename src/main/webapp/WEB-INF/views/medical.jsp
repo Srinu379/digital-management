@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
     <link rel="stylesheet" href="<c:url value='/resources/css/medical.css' />">
 </head>
-<body>
+<body><div style="padding:10px;text-align:center;background:#fff4d6;color:#322900">Portfolio demo • Fictional records only • Read-only &nbsp; <a href="<c:url value='/e-homepage'/>">Dashboard</a> &nbsp; <a href="<c:url value='/'/>">Landing page</a></div>
     <div class="container">
         <main class="main-content">
             <div class="header">
@@ -39,7 +39,7 @@
                             <th>EXPIRY DATE</th>
                             <th>REGISTERED TIME</th>
                             <th>STATUS</th>
-                            <th>ACTION</th>
+                            
                         </tr>
                     </thead>
                     <tbody>
@@ -47,36 +47,28 @@
                             <c:when test="${not empty medicines}">
                                 <c:forEach items="${medicines}" var="medicine">
                                     <tr>
-                                        <td>${medicine.id}</td>
-                                        <td>${medicine.medicineName}</td>
+                                        <td><c:out value="${medicine.id}"/></td>
+                                        <td><c:out value="${medicine.medicineName}"/></td>
                                         <td>
                                             <span class="status-badge ${medicine.quantity < 20 ? 'status-due' : 'status-completed'}">
                                                 ${medicine.quantity}
                                             </span>
                                         </td>
-                                        <td>${medicine.description}</td>
-                                        <td>${medicine.expiryDate}</td>
-                                        <td>${medicine.createdAt}</td>
+                                        <td><c:out value="${medicine.description}"/></td>
+                                        <td><c:out value="${medicine.expiryDate}"/></td>
+                                        <td><c:out value="${medicine.createdAt}"/></td>
                                         <td>
                                             <span class="status-badge ${medicine.quantity < 20 ? 'status-due' : 'status-ongoing'}">
                                                 ${medicine.quantity < 20 ? 'Low Stock' : 'In Stock'}
                                             </span>
                                         </td>
-                                        <td>
-                                            <form action="<c:url value='delete-medicine?id="${medicine.id}"'/>" 
-                                                  onsubmit="return confirm('Are you sure you want to delete this medicine?');">
-                                                <input type="hidden" name="id" value="${medicine.id}">
-                                                <button type="submit" class="delete-btn">
-                                                    <i class="fas fa-trash-alt"></i>
-                                                </button>
-                                            </form>
-                                        </td>
+                                        
                                     </tr>
                                 </c:forEach>
                             </c:when>
                             <c:otherwise>
                                 <tr>
-                                    <td colspan="8" class="no-data">No Medicines Available</td>
+                                    <td colspan="7" class="no-data">No Medicines Available</td>
                                 </tr>
                             </c:otherwise>
                         </c:choose>
