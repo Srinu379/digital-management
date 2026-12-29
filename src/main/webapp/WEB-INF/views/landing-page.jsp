@@ -12,7 +12,7 @@
 <body><div style="padding:10px;text-align:center;background:#fff4d6;color:#322900">Portfolio demo • Fictional records only • Read-only &nbsp; <a href="<c:url value='/e-homepage'/>">Dashboard</a> &nbsp; <a href="<c:url value='/'/>">Landing page</a></div>
     <div class="container">
         <nav>
-            " alt="KLH Logo" class="klh-logo">
+            <img src="<c:url value='/resources/images/klh-logo.jpg' />" alt="KLH Logo" class="klh-logo">
             <div class="logo">Medical Center</div>
             <div class="nav-links">
                 
