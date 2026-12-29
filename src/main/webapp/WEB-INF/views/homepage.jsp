@@ -13,7 +13,7 @@
     <header>
         <nav>
             <div class="logo-container">
-                " alt="KLH Logo" class="klh-logo">
+                <img src="<c:url value='/resources/images/klh-logo.jpg' />" alt="KLH Logo" class="klh-logo">
                 <div class="logo">Medical</div>
             </div>
             <label for="check" class="checkbtn">
