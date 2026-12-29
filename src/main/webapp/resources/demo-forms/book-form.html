@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Issue Form</title>
+    <link rel="stylesheet" href="/resources/css/book-form.css">
+    <script defer src="/resources/js/demo-actions.js?v=2"></script>
+</head>
+<body>
+    <div class="login-container">
+        <h2><i class="fas fa-laptop-code"></i> Student Medical Issue</h2>
+        <p>Portfolio demo • Fictional data only • Read-only</p>
+        <p><a href="services.html">Back to Registration</a></p>
+        <form method="dialog" data-readonly-form>
+            <label for="studentName">Student Name:</label>
+            <input type="text" id="studentName" name="studentName" required="required" autocomplete="off" />  
+            
+            <label for="rollNo">Roll No:</label>
+            <input type="text" id="rollNo" name="rollNo" required="required" autocomplete="off" />  
+            
+            <label for="department">Department:</label>
+            <input type="text" id="department" name="department" required="required" autocomplete="off" /> 
+            
+            <label for="gender">Gender:</label>
+            <input type="text" id="gender" name="gender" required="required" autocomplete="off" /> 
+            
+            <label for="description">Description:</label>
+            <textarea id="description" name="description" required="required"></textarea>
+            
+            <div id="medicineContainer">
+                <label for="medicines[0]">Medicines:</label>
+                <select id="medicines[0]" name="medicines[0]" class="medicine-select" required="required">
+                <option value="">Select a medicine</option>
+                </select>
+            </div>
+            <button type="button" id="addMedicine">Add Another Medicine</button>
+            
+            <input type="submit" value="Submit">
+        </form>
+    </div>
+
+    <script src="/resources/js/demo-medicines.js?v=1"></script>
+</body>
+</html>

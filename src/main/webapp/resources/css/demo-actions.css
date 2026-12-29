@@ -1,17 +1,6 @@
-.demo-toolbar { margin: 12px 0; display: flex; flex-wrap: wrap; gap: 10px; }
-.demo-action { display: inline-block; border: 0; border-radius: 6px; padding: 10px 15px; min-height: 44px; font: inherit; font-size: .9rem; font-weight: 600; background: #176a84; color: #fff; cursor: pointer; margin: 5px; }
-.demo-action:hover { background: #11586e; }
-.demo-action:focus-visible { outline: 3px solid #f2b950; outline-offset: 2px; }
-.demo-delete { background: #b13b3b; }
-.demo-delete:hover { background: #913030; }
-.demo-dialog { position: fixed; inset: 0; margin: auto; box-sizing: border-box; width: min(92vw, 510px); max-height: 90vh; overflow: auto; border: 0; border-radius: 14px; padding: 22px; color: #203247; background: #fff; box-shadow: 0 10px 45px #0004; font: 16px/1.45 system-ui,sans-serif; text-align: left; }
-.demo-dialog::backdrop { background: #15243699; }
-.demo-dialog h2 { margin: 0 0 12px; font-size: 1.35rem; color: #203247; }
-.demo-dialog p { color: #42566a; margin: 0 0 12px; }
-.demo-dialog .demo-fields { display: grid; gap: 12px; }
-.demo-dialog label { display: grid; gap: 4px; font-weight: 600; }
-.demo-dialog input, .demo-dialog select, .demo-dialog textarea { box-sizing: border-box; width: 100%; min-height: 44px; padding: 9px; border: 1px solid #aab8c3; border-radius: 5px; font: inherit; color: #203247; background: #fff; }
-.demo-dialog textarea { min-height: 78px; resize: vertical; }
-.demo-dialog .demo-buttons { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px; margin-top: 15px; }
-.demo-dialog .demo-cancel { background:#586775; }
-.demo-dialog [hidden] { display:none !important; }
+.demo-toolbar { margin:12px 0; display:flex; flex-wrap:wrap; gap:10px; }
+.demo-action { display:inline-block; border:0; border-radius:6px; padding:10px 15px; min-height:44px; font:inherit; font-size:.9rem; font-weight:600; background:#176a84; color:#fff; cursor:pointer; margin:5px; text-decoration:none; }
+.demo-action:hover { background:#11586e; }
+.demo-action:focus-visible { outline:3px solid #f2b950; outline-offset:2px; }
+.demo-delete { background:#b13b3b; }
+.demo-delete:hover { background:#913030; }

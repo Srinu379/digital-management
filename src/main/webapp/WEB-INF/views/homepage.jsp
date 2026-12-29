@@ -8,8 +8,8 @@
     <title>Campus Medical - Homepage</title>
     <link rel="stylesheet" href="<c:url value='/resources/css/homepage.css' />">
     
-    <link rel="stylesheet" href="<c:url value='/resources/css/demo-actions.css' />?v=1">
-    <script defer src="<c:url value='/resources/js/demo-actions.js' />?v=1"></script>
+    <link rel="stylesheet" href="<c:url value='/resources/css/demo-actions.css' />?v=2">
+    <script defer src="<c:url value='/resources/js/demo-actions.js' />?v=2"></script>
 </head>
 <body><div style="padding:10px;text-align:center;background:#fff4d6;color:#322900">Portfolio demo • Fictional records only • Read-only &nbsp; <a href="<c:url value='/e-homepage'/>">Dashboard</a> &nbsp; <a href="<c:url value='/'/>">Landing page</a></div>
     <header>
@@ -37,7 +37,7 @@
             <h1>Welcome to the portfolio demo</h1>
             <p>Read-only dashboard · fictional data only</p>
             <a href="<c:url value='/view-issues-page' />" class="btn-cta">Explore records</a>
-            <button type="button" class="demo-action" data-demo-create="choose">Register issue</button>
+            <a class="btn-cta" href="<c:url value='/resources/demo-forms/services.html' />">Register Now</a>
         </section>
 
         <section id="overview">
