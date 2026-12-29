@@ -12,11 +12,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
     <link rel="stylesheet" href="<c:url value='/resources/css/male-issues.css' />">
+    <link rel="stylesheet" href="<c:url value='/resources/css/demo-actions.css' />?v=1">
+    <script defer src="<c:url value='/resources/js/demo-actions.js' />?v=1"></script>
 </head>
 <body><div style="padding:10px;text-align:center;background:#fff4d6;color:#322900">Portfolio demo • Fictional records only • Read-only &nbsp; <a href="<c:url value='/e-homepage'/>">Dashboard</a> &nbsp; <a href="<c:url value='/'/>">Landing page</a></div>
     <div class="container">
         <h1><i class="fas fa-clipboard-list"></i> My Complaints Dashboard</h1>
 
+        <div class="demo-toolbar"><button type="button" class="demo-action" data-demo-create="choose">Create record</button></div>
         <div class="tabs">
             <div class="tab active">All Male Complaints</div>
         </div>
@@ -31,6 +34,7 @@
                         <th>DESCRIPTION</th>
                         <th>MEDICINE</th>
                         <th>REGISTERED TIME</th>
+                    <th scope="col">ACTION</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -44,6 +48,7 @@
                                     <td data-label="Description"><c:out value="${student.description}"/></td>
                                     <td data-label="Medicine"><c:out value="${student.medicine}"/></td>
                                     <td data-label="Registered Time"><c:out value="${student.createdAt}"/></td>
+                                    <td data-label="Action"><button type="button" class="demo-action demo-delete" data-demo-delete>Delete</button></td>
                                 </tr>
                             </c:forEach>
                             <c:forEach items="${faculty}" var="faculty">
@@ -54,6 +59,7 @@
                                     <td data-label="Description"><c:out value="${faculty.description}"/></td>
                                     <td data-label="Medicine"><c:out value="${faculty.medicine}"/></td>
                                     <td data-label="Registered Time"><c:out value="${faculty.createdAt}"/></td>
+                                    <td data-label="Action"><button type="button" class="demo-action demo-delete" data-demo-delete>Delete</button></td>
                                 </tr>
                             </c:forEach>
                             <c:forEach items="${staff}" var="staff">
@@ -64,12 +70,13 @@
                                     <td data-label="Description"><c:out value="${staff.description}"/></td>
                                     <td data-label="Medicine"><c:out value="${staff.medicine}"/></td>
                                     <td data-label="Registered Time"><c:out value="${staff.createdAt}"/></td>
+                                    <td data-label="Action"><button type="button" class="demo-action demo-delete" data-demo-delete>Delete</button></td>
                                 </tr>
                             </c:forEach>
                         </c:when>
                         <c:otherwise>
                             <tr>
-                                <td colspan="6" class="no-complaints">No Complaints</td>
+                                <td colspan="7" class="no-complaints">No Complaints</td>
                             </tr>
                         </c:otherwise>
                     </c:choose>

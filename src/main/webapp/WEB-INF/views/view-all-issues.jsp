@@ -12,11 +12,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
     <link rel="stylesheet" href="<c:url value='/resources/css/view-all-issues.css' />">
+    <link rel="stylesheet" href="<c:url value='/resources/css/demo-actions.css' />?v=1">
+    <script defer src="<c:url value='/resources/js/demo-actions.js' />?v=1"></script>
 </head>
 <body><div style="padding:10px;text-align:center;background:#fff4d6;color:#322900">Portfolio demo • Fictional records only • Read-only &nbsp; <a href="<c:url value='/e-homepage'/>">Dashboard</a> &nbsp; <a href="<c:url value='/'/>">Landing page</a></div>
     <div class="container">
         <h1><i class="fas fa-clipboard-list"></i> Complaints Dashboard</h1>
 
+        <div class="demo-toolbar"><button type="button" class="demo-action" data-demo-create="choose">Create record</button></div>
         <div class="table-container">
             <table>
                 <thead>
@@ -28,6 +31,7 @@
                         <th>MEDICINE</th>
                         <th>REGISTERED TIME</th>
                         <th>STATUS</th>
+                    <th scope="col">ACTION</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -44,6 +48,7 @@
                                     <td data-label="Status">
                                         <span class="status-badge status-ongoing">Student</span>
                                     </td>
+                                    <td data-label="Action"><button type="button" class="demo-action demo-delete" data-demo-delete>Delete</button></td>
                                 </tr>
                             </c:forEach>
                             <c:forEach items="${faculty}" var="faculty">
@@ -57,6 +62,7 @@
                                     <td data-label="Status">
                                         <span class="status-badge status-completed">Faculty</span>
                                     </td>
+                                    <td data-label="Action"><button type="button" class="demo-action demo-delete" data-demo-delete>Delete</button></td>
                                 </tr>
                             </c:forEach>
                             <c:forEach items="${staff}" var="staff">
@@ -70,12 +76,13 @@
                                     <td data-label="Status">
                                         <span class="status-badge status-due">Staff</span>
                                     </td>
+                                    <td data-label="Action"><button type="button" class="demo-action demo-delete" data-demo-delete>Delete</button></td>
                                 </tr>
                             </c:forEach>
                         </c:when>
                         <c:otherwise>
                             <tr>
-                                <td colspan="7" class="no-complaints">No Complaints</td>
+                                <td colspan="8" class="no-complaints">No Complaints</td>
                             </tr>
                         </c:otherwise>
                     </c:choose>

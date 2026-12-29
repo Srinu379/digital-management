@@ -12,6 +12,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
     <link rel="stylesheet" href="<c:url value='/resources/css/medical.css' />">
+    <link rel="stylesheet" href="<c:url value='/resources/css/demo-actions.css' />?v=1">
+    <script defer src="<c:url value='/resources/js/demo-actions.js' />?v=1"></script>
 </head>
 <body><div style="padding:10px;text-align:center;background:#fff4d6;color:#322900">Portfolio demo • Fictional records only • Read-only &nbsp; <a href="<c:url value='/e-homepage'/>">Dashboard</a> &nbsp; <a href="<c:url value='/'/>">Landing page</a></div>
     <div class="container">
@@ -23,7 +25,8 @@
 			    </form>
 			</div>
 
-            <div class="tabs">
+            <div class="demo-toolbar"><button type="button" class="demo-action" data-demo-create="medicine">Add medicine</button></div>
+        <div class="tabs">
                 <div class="tab active">Current Stock</div>
                 <div class="tab">Low Stock</div>
             </div>
@@ -40,7 +43,8 @@
                             <th>REGISTERED TIME</th>
                             <th>STATUS</th>
                             
-                        </tr>
+                        <th scope="col">ACTION</th>
+                    </tr>
                     </thead>
                     <tbody>
                         <c:choose>
@@ -63,12 +67,13 @@
                                             </span>
                                         </td>
                                         
-                                    </tr>
+                                        <td data-label="Action"><button type="button" class="demo-action demo-delete" data-demo-delete>Delete</button></td>
+                                </tr>
                                 </c:forEach>
                             </c:when>
                             <c:otherwise>
                                 <tr>
-                                    <td colspan="7" class="no-data">No Medicines Available</td>
+                                    <td colspan="8" class="no-data">No Medicines Available</td>
                                 </tr>
                             </c:otherwise>
                         </c:choose>
