@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Campus Medical Demo - Welcome</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<c:url value='/resources/css/landing-page.css' />">
+    <link rel="stylesheet" href="<c:url value='/resources/css/landing-page.css' />?v=mobile-20261230">
 </head>
 <body>
     <div class="demo-notice">Portfolio demo • Fictional records only • Read-only &nbsp; <a href="<c:url value='/e-homepage'/>">Dashboard</a> &nbsp; <a href="<c:url value='/'/>">Landing page</a></div>
