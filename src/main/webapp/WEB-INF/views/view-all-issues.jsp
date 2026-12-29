@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="<c:url value='/resources/css/view-all-issues.css' />">
     <link rel="stylesheet" href="<c:url value='/resources/css/demo-actions.css' />?v=2">
     <script defer src="<c:url value='/resources/js/demo-actions.js' />?v=2"></script>
+    <link rel="icon" type="image/jpeg" href="<c:url value='/resources/images/klh-logo.jpg' />">
 </head>
 <body><div style="padding:10px;text-align:center;background:#fff4d6;color:#322900">Portfolio demo • Fictional records only • Read-only &nbsp; <a href="<c:url value='/e-homepage'/>">Dashboard</a> &nbsp; <a href="<c:url value='/'/>">Landing page</a></div>
     <div class="container">
